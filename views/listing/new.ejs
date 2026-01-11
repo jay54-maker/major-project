@@ -1,0 +1,100 @@
+<% layout('layouts/boilerplate') %>
+<style>
+    .btn-category{
+    border: 1px solid black;
+}
+.btn-category:hover{
+   background-color:#fe424d;
+    color:white;
+}
+</style>
+<body>
+    <div class="row">
+        <div class="col-6 offset-3">
+            <br>
+    
+    <h1> Enter details </h1>
+    
+    <form method="post" action="/listings" novalidate class="needs-validation" enctype="multipart/form-data">
+        <div class="mb-3">
+<label for="title" class="form-label">Title</label>
+<input type="text" name="listing[title]" placeholder="add a catchy-title" class="form-control" required>
+<div class="invalid-feedback">Please enter the title</div>
+        </div>
+
+<div class="mb-3">
+    <label for="description" class="form-label">Description</label>
+<textarea name="listing[description]" class="form-control" placeholder="description" required></textarea>
+<div class="invalid-feedback">Please enter the Description</div>
+</div>
+
+
+<div class="mb-3">
+    <label for="image" class="form-label">Image</label>
+<input type="file" name="listing[image]" class="form-control" required>
+</div>
+
+
+
+<div class="row">
+<div class="mb-3 col-md-4" >
+    <label for="price" class="form-label">Price</label>
+<input    name="listing[price]" placeholder="12000" class="form-control" required>
+<div class="invalid-feedback">Please enter the valid price</div>
+</div>
+
+<div class="mb-3 col-md-8">
+    <label for="country" class="form-label">Country</label>
+<input type="text" name="listing[country]" placeholder="india" class="form-control" required>
+<div class="invalid-feedback">Please enter the Country </div>
+</div>
+</div>
+<div class="mb-3" >
+    <label for="location" class="form-label">Location</label>
+<input type="text" name="listing[location]" placeholder="jaipur,rajasthan " class="form-control" required>
+<div class="invalid-feedback">Please enter the Location</div>
+</div>
+<div class="dropdown w-100">
+  <button 
+    class="btn btn-category dropdown-toggle"
+    type="button"
+    id="categoryDropdown"
+    data-bs-toggle="dropdown"
+    aria-expanded="false"
+
+  >
+   Category
+  </button>
+
+  <ul class="dropdown-menu col-4 mt-2">
+  <li><a class="dropdown-item iconic" href="#" data-value="Iconic Cities">Iconic City</a></li>
+  <li><a class="dropdown-item castles" href="#" data-value="Castles">Castles</a></li>
+  <li><a class="dropdown-item camping" href="#" data-value="Camping">Camps</a></li>
+  <li><a class="dropdown-item farms" href="#" data-value="Farms">Farms</a></li>
+  <li><a class="dropdown-item mountains" href="#" data-value="Mountains">Mountains</a></li>
+  <li><a class="dropdown-item arctic" href="#" data-value="Arctic">Arctic</a></li>
+</ul>
+
+  <input type="hidden" name="listing[category]" id="categoryInput" required>
+</div>
+
+<br> <br>
+
+<button class="btn btn-dark add-btn" class="mb-3">Add</button>
+<br>
+<br>
+    </form>
+    </div>
+    </div>
+</body>
+
+<script>
+    document.querySelectorAll('.dropdown-item').forEach(item => {
+  item.addEventListener('click', function (e) {
+    e.preventDefault();
+    document.getElementById('categoryDropdown').textContent = this.textContent;
+    document.getElementById('categoryInput').value = this.getAttribute('data-value');
+  });
+});
+
+</script>

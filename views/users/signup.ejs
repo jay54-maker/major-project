@@ -1,0 +1,25 @@
+<% layout('layouts/boilerplate') %>
+<body>
+    <div class="row">
+        <div class="col-6 offset-3">
+            <h1> Signup For WanderStay </h1>
+<form action="/signup" method="POST" novalidate class="needs-validation">
+ <div class="mb-3">
+<label for="title" class="form-label">Username</label>
+<input type="text" name="username" placeholder="Username" class="form-control" id="username" required>
+<div class="invalid-feedback">Please enter the Username</div>
+        </div>
+        <div class="mb-3">
+<label for="email" class="form-label">E-mail</label>
+<input type="text" name="email" placeholder="E-mail" class="form-control" id="email" required>
+<div class="invalid-feedback">Please enter the E-mail</div>
+        </div>
+        <div class="mb-3">
+<label for="password" class="form-label">Password</label>
+<input type="password" name="password" placeholder="Password" class="form-control" id="password" required>
+<div class="invalid-feedback">Please enter the Password</div>
+        </div>
+<button class="btn btn-success"> Signup </button>
+</form>
+        </div>
+    </div>

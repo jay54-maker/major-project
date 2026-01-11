@@ -1,0 +1,105 @@
+<% layout('layouts/boilerplate') %>
+<style>
+.btn-category{
+    border: 1px solid black;
+}
+.btn-category:hover{
+   background-color:#fe424d;
+    color:white;
+}
+</style>
+
+<body>
+
+ <div class="row">
+        <div class="col-6 offset-3">
+            <h1>Update The Details</h1>
+    <form method="post" action="/listings/<%=partiList._id %>?_method=PUT" novalidate class="needs-validation" enctype="multipart/form-data">
+<div class="mb-3">
+<label for="title" class="form-label">Title</label>
+<input type="text" name="listing[title]" placeholder="<%=partiList.title %>" class="form-control" required >
+<div class="invalid-feedback">Please enter the title</div>
+        </div>
+
+<div class="mb-3">
+    <label for="description" class="form-label">Description</label>
+<textarea name="listing[description]"  class="form-control" required><%=partiList.description%></textarea>
+<div class="invalid-feedback">Please enter the Description</div>
+</div>
+<div mb="3">
+    <p>Preview Image :</p><br>
+    <img src="<%= originalUrl %>" >
+
+</div>
+
+<div class="mb-3">
+    <label for="image" class="form-label">Image</label>
+<input type="file" name="listing[image]" placeholder="<%=partiList.image.url%>"  class="form-control">
+<div class="invalid-feedback">Please enter the Image</div>
+</div>
+
+
+
+<div class="row">
+<div class="mb-3 col-md-4" >
+    <label for="price" class="form-label">Price</label>
+<input type="number" name="listing[price]" placeholder="<%=partiList.price %>" class="form-control" required>
+<div class="invalid-feedback">Please enter the Valid Price</div>
+</div>
+
+<div class="mb-3 col-md-8">
+    <label for="country" class="form-label">Country</label>
+<input type="text" name="listing[country]" placeholder="<%=partiList.country %>" class="form-control" required>
+<div class="invalid-feedback">Please enter the Country</div>
+</div>
+</div>
+<div class="mb-3" >
+    <label for="location" class="form-label">Location</label>
+<input type="text" name="listing[location]" placeholder="<%=partiList.location %> " class="form-control" required>
+<div class="invalid-feedback">Please enter the Location</div>
+</div>
+<div class="dropdown w-100">
+  <button 
+    class="btn btn-category dropdown-toggle"
+    type="button"
+    id="categoryDropdown"
+    data-bs-toggle="dropdown"
+    aria-expanded="false"
+
+  >
+   Category
+  </button>
+
+  <ul class="dropdown-menu col-4 mt-2">
+  <li><a class="dropdown-item iconic" href="#" data-value="Iconic Cities">Iconic City</a></li>
+  <li><a class="dropdown-item castles" href="#" data-value="Castles">Castles</a></li>
+  <li><a class="dropdown-item camping" href="#" data-value="Camping">Camps</a></li>
+  <li><a class="dropdown-item farms" href="#" data-value="Farms">Farms</a></li>
+  <li><a class="dropdown-item mountains" href="#" data-value="Mountains">Mountains</a></li>
+  <li><a class="dropdown-item arctic" href="#" data-value="Arctic">Arctic</a></li>
+</ul>
+
+  <input type="hidden" name="listing[category]" id="categoryInput" required>
+</div>
+
+<br> <br>
+
+<button class="btn btn-dark edit-btn" class="mb-3">Update</button>
+<br>
+<br>
+    </form>
+        </div>
+ </div>
+ 
+</body>
+
+<script>
+    document.querySelectorAll('.dropdown-item').forEach(item => {
+  item.addEventListener('click', function (e) {
+    e.preventDefault();
+    document.getElementById('categoryDropdown').textContent = this.textContent;
+    document.getElementById('categoryInput').value = this.getAttribute('data-value');
+  });
+});
+
+</script>
